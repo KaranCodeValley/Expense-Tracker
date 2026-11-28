@@ -75,9 +75,9 @@ async function getLiveStats(): Promise<LiveStats> {
 // ── Helpers ────────────────────────────────────────────────────────────────
 
 function formatCurrency(n: number) {
-  return new Intl.NumberFormat('en-GB', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'GBP',
+    currency: 'INR',
     maximumFractionDigits: 0,
   }).format(n);
 }
@@ -195,7 +195,7 @@ export default async function LandingPage() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-tight mb-6">
-            Track every pound.
+            Track every rupee.
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">
               Know where it goes.

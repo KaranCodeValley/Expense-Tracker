@@ -187,7 +187,7 @@ export default function ExpensesPage() {
                 <tbody>
                   {data.expenses.map(exp => {
                     const info = getCategoryInfo(exp.category);
-                    const hasForeignCurrency = exp.currency && exp.currency !== 'GBP' && exp.originalAmount;
+                    const hasForeignCurrency = exp.currency && exp.currency !== 'INR' && exp.originalAmount;
                     return (
                       <tr key={exp._id} className="border-b border-gray-50 dark:border-gray-700/50 hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
                         <td className="px-5 py-3.5">
@@ -324,7 +324,7 @@ function ExpenseModal({ expense, defaultValues, onClose, onSave }: {
       : defaultValues?.date || new Date().toISOString().split('T')[0],
     paymentMethod: expense?.paymentMethod || 'debit_card',
     isRecurring: expense?.isRecurring || false,
-    currency: expense?.currency || 'GBP'
+    currency: expense?.currency || 'INR'
   });
 
   // Currency conversion preview
@@ -334,7 +334,7 @@ function ExpenseModal({ expense, defaultValues, onClose, onSave }: {
 
   // Debounced conversion preview
   useEffect(() => {
-    if (form.currency === 'GBP' || !form.amount || parseFloat(form.amount) <= 0) {
+    if (form.currency === 'INR' || !form.amount || parseFloat(form.amount) <= 0) {
       setConversionPreview(null);
       return;
     }
@@ -343,7 +343,7 @@ function ExpenseModal({ expense, defaultValues, onClose, onSave }: {
       setConversionLoading(true);
       try {
         const result = await api.get<{ convertedAmount: number; rate: number }>(
-          `/currencies/convert?from=${form.currency}&to=GBP&amount=${form.amount}`
+          `/currencies/convert?from=${form.currency}&to=INR&amount=${form.amount}`
         );
         setConversionPreview(result);
       } catch {
@@ -484,7 +484,7 @@ function ExpenseModal({ expense, defaultValues, onClose, onSave }: {
                 />
               </div>
               {/* Conversion preview */}
-              {form.currency !== 'GBP' && form.amount && parseFloat(form.amount) > 0 && (
+              {form.currency !== 'INR' && form.amount && parseFloat(form.amount) > 0 && (
                 <div className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
                   {conversionLoading ? (
                     <span className="flex items-center gap-1">
@@ -492,7 +492,7 @@ function ExpenseModal({ expense, defaultValues, onClose, onSave }: {
                     </span>
                   ) : conversionPreview ? (
                     <span>
-                      ≈ {formatCurrency(conversionPreview.convertedAmount)} · 1 {form.currency} = {conversionPreview.rate.toFixed(4)} GBP
+                      ≈ {formatCurrency(conversionPreview.convertedAmount)} · 1 {form.currency} = {conversionPreview.rate.toFixed(4)} INR
                     </span>
                   ) : null}
                 </div>
@@ -659,7 +659,7 @@ function ExpenseModal({ expense, defaultValues, onClose, onSave }: {
                   <Plus className="w-3 h-3" /> Add split
                 </button>
                 <div className={`text-xs ${splitValid ? 'text-gray-400 dark:text-gray-500' : 'text-red-500'}`}>
-                  Total splits: £{splitTotal.toFixed(2)} / £{totalAmount.toFixed(2)}
+                  Total splits: {formatCurrency(splitTotal, form.currency)} / {formatCurrency(totalAmount, form.currency)}
                 </div>
               </div>
             )}

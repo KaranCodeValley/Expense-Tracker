@@ -3,7 +3,8 @@ import { api } from '../utils/api';
 import {
   Expense, SummaryData, CategoryBreakdown, TrendPoint,
   BudgetStatus, Insight, RecurringExpense, Activity, TagBreakdown,
-  Group, SharedExpense, GroupBalanceResponse, Settlement, Currency
+  Group, SharedExpense, GroupBalanceResponse, Settlement, Currency,
+  Income, IncomeSummaryData
 } from '../types';
 
 // Generic fetch hook
@@ -118,4 +119,36 @@ export function useGroupSettlements(groupId: string) {
 
 export function useCurrencies() {
   return useFetch<{ currencies: Currency[]; baseCurrency: string }>('/currencies');
+}
+
+// Income hooks
+export function useIncomes(params: {
+  page?: number;
+  category?: string;
+  startDate?: string;
+  endDate?: string;
+  search?: string;
+} = {}) {
+  const query = new URLSearchParams();
+  if (params.page) query.set('page', String(params.page));
+  if (params.category) query.set('category', params.category);
+  if (params.startDate) query.set('startDate', params.startDate);
+  if (params.endDate) query.set('endDate', params.endDate);
+  if (params.search) query.set('search', params.search);
+
+  const qs = query.toString();
+  return useFetch<{
+    incomes: Income[];
+    pagination: { page: number; limit: number; total: number; pages: number };
+  }>(`/income?${qs}`, [qs]);
+}
+
+export function useIncomeSummary() {
+  return useFetch<IncomeSummaryData>('/income/summary');
+}
+
+export function useIncomeCategoryBreakdown(months = 1) {
+  return useFetch<{ breakdown: { category: string; total: number; count: number; percentage: number }[]; total: number }>(
+    `/income/by-category?months=${months}`, [months]
+  );
 }

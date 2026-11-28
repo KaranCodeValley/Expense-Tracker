@@ -41,7 +41,7 @@ const CURRENCIES = [
 // GET /api/currencies
 router.get('/', async (req, res) => {
   try {
-    const baseCurrency = req.user.currency || 'GBP';
+    const baseCurrency = req.user.currency || 'INR';
     res.json({ currencies: CURRENCIES, baseCurrency });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -51,7 +51,7 @@ router.get('/', async (req, res) => {
 // GET /api/currencies/rates
 router.get('/rates', async (req, res) => {
   try {
-    const baseCurrency = req.user.currency || 'GBP';
+    const baseCurrency = req.user.currency || 'INR';
     const rateCodes = CURRENCIES.map(c => c.code).filter(c => c !== baseCurrency);
 
     const rateResults = await Promise.allSettled(

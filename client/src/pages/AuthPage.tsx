@@ -49,7 +49,7 @@ export default function AuthPage() {
             <span className="text-xl font-semibold tracking-tight">ExpenseFlow</span>
           </div>
           <h1 className="text-4xl font-bold leading-tight mb-6">
-            Track every pound.<br />
+            Track every rupee.<br />
             <span className="text-gray-400">Know where it goes.</span>
           </h1>
           <p className="text-gray-400 text-lg leading-relaxed max-w-md">
@@ -114,7 +114,7 @@ export default function AuthPage() {
 
           <p className="text-center text-sm text-gray-500 mt-6">
             {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
-            <button onClick={() => { setIsLogin(!isLogin); setError(''); }} className="text-gray-900 font-medium hover:underline">
+            <button onClick={() => { setIsLogin(!isLogin); setError(''); }} className="text-white-900 font-medium hover:underline">
               {isLogin ? 'Sign up' : 'Sign in'}
             </button>
           </p>

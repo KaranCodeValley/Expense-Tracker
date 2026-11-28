@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 
-// ── Mock the API client ────────────────────────────────────────────────────
+// ── Mock the API client ──────────────────────────────────────────────────── 
 
 const mockApiPost = vi.fn();
 const mockApiGet = vi.fn();
@@ -47,6 +47,7 @@ vi.mock('../components/CurrencySelector', () => ({
       value={value}
       onChange={e => onChange(e.target.value)}
     >
+      <option value="INR">INR</option>
       <option value="GBP">GBP</option>
       <option value="USD">USD</option>
     </select>

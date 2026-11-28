@@ -105,7 +105,7 @@ function InviteCard({ group, onAccepted }: { group: Group; onAccepted: () => voi
 }
 
 function CreateGroupModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
-  const [form, setForm] = useState({ name: '', description: '', currency: 'GBP' });
+  const [form, setForm] = useState({ name: '', description: '', currency: 'INR' });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 

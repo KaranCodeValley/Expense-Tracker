@@ -1,7 +1,7 @@
 import { format, parseISO, isToday, isYesterday } from 'date-fns';
 
-export function formatCurrency(amount: number, currency = 'GBP'): string {
-  return new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(amount);
+export function formatCurrency(amount: number, currency = 'INR'): string {
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency }).format(amount);
 }
 
 export function formatDate(dateStr: string): string {
@@ -27,6 +27,23 @@ export function getCategoryInfo(categoryId: string) {
     education: { label: 'Education', icon: '📚', color: '#6366f1' },
     travel: { label: 'Travel', icon: '✈️', color: '#0ea5e9' },
     subscriptions: { label: 'Subscriptions', icon: '📱', color: '#a855f7' },
+    other: { label: 'Other', icon: '📌', color: '#64748b' }
+  };
+  return map[categoryId] || map.other;
+}
+
+export function getIncomeCategoryInfo(categoryId: string) {
+  const map: Record<string, { label: string; icon: string; color: string }> = {
+    salary: { label: 'Salary', icon: '💰', color: '#16a34a' },
+    freelancing: { label: 'Freelancing', icon: '💻', color: '#2563eb' },
+    business: { label: 'Business', icon: '🏢', color: '#7c3aed' },
+    investments: { label: 'Investments', icon: '📈', color: '#0891b2' },
+    rental: { label: 'Rental', icon: '🏠', color: '#ca8a04' },
+    interest: { label: 'Interest', icon: '🏦', color: '#059669' },
+    dividends: { label: 'Dividends', icon: '💹', color: '#0d9488' },
+    royalties: { label: 'Royalties', icon: '👑', color: '#9333ea' },
+    gifts: { label: 'Gifts', icon: '🎁', color: '#e11d48' },
+    refunds: { label: 'Refunds', icon: '↩️', color: '#ea580c' },
     other: { label: 'Other', icon: '📌', color: '#64748b' }
   };
   return map[categoryId] || map.other;

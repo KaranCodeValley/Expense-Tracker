@@ -40,7 +40,7 @@ const ALL_CURRENCIES: CurrencyOption[] = [
   { code: 'TRY', name: 'Turkish Lira', symbol: '₺' }
 ];
 
-const PINNED_CODES = ['GBP', 'USD', 'EUR'];
+const PINNED_CODES = ['INR', 'USD', 'EUR'];
 
 interface Props {
   value: string;
@@ -54,7 +54,7 @@ export default function CurrencySelector({ value, onChange, className = '' }: Pr
   const containerRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const selected = ALL_CURRENCIES.find(c => c.code === value) || ALL_CURRENCIES[0];
+  const selected = ALL_CURRENCIES.find(c => c.code === value) || ALL_CURRENCIES.find(c => c.code === 'INR') || ALL_CURRENCIES[0];
 
   useEffect(() => {
     if (open && searchRef.current) {

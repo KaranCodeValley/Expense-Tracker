@@ -246,7 +246,7 @@ router.get('/insights', async (req, res) => {
         insights.push({
           type: 'warning',
           title: `${b.category.charAt(0).toUpperCase() + b.category.slice(1)} over budget`,
-          message: `You've spent £${spent.toFixed(2)} of your £${b.limit} ${b.category} budget this month.`,
+          message: `You've spent ₹${spent.toFixed(2)} of your ₹${b.limit} ${b.category} budget this month.`,
           icon: 'alert-triangle'
         });
       }
@@ -257,7 +257,7 @@ router.get('/insights', async (req, res) => {
       insights.push({
         type: 'warning',
         title: 'Spending spike this week',
-        message: `This week's spending (£${weeklyTotal.toFixed(2)}) is ${Math.round((weeklyTotal / weeklyAvg - 1) * 100)}% above your weekly average.`,
+        message: `This week's spending (₹${weeklyTotal.toFixed(2)}) is ${Math.round((weeklyTotal / weeklyAvg - 1) * 100)}% above your weekly average.`,
         icon: 'trending-up'
       });
     }
@@ -290,7 +290,7 @@ router.get('/insights', async (req, res) => {
         insights.push({
           type: 'info',
           title: 'High recurring costs',
-          message: `Recurring expenses make up ${Math.round((recurringMonthly / monthTotal) * 100)}% of your monthly spending (£${recurringMonthly.toFixed(2)}/mo).`,
+          message: `Recurring expenses make up ${Math.round((recurringMonthly / monthTotal) * 100)}% of your monthly spending (₹${recurringMonthly.toFixed(2)}/mo).`,
           icon: 'repeat'
         });
       }
@@ -327,7 +327,7 @@ router.get('/insights', async (req, res) => {
         insights.push({
           type: 'info',
           title: 'Unusual transaction',
-          message: `"${largest.description}" (£${largest.amount.toFixed(2)}) is ${Math.round(largest.amount / avg)}× your average transaction this month.`,
+          message: `"${largest.description}" (₹${largest.amount.toFixed(2)}) is ${Math.round(largest.amount / avg)}× your average transaction this month.`,
           icon: 'zap'
         });
       }

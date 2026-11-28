@@ -223,14 +223,40 @@ export interface ConversionResult {
   rate: number;
 }
 
+// Income types
+export type IncomeCategoryId =
+  | 'salary' | 'freelancing' | 'business' | 'investments'
+  | 'rental' | 'interest' | 'dividends' | 'royalties'
+  | 'gifts' | 'refunds' | 'other';
+
+export interface Income {
+  _id: string;
+  amount: number;
+  title: string;
+  category: IncomeCategoryId;
+  date: string;
+  paymentMethod: string;
+  notes?: string;
+  isRecurring: boolean;
+  currency?: string;
+  createdAt: string;
+}
+
+export interface IncomeSummaryData {
+  currentMonth: { total: number; count: number };
+  lastMonth: { total: number; count: number };
+  monthOverMonthChange: number;
+}
+
 export type ActivityAction =
   | 'expense_created' | 'expense_updated' | 'expense_deleted'
+  | 'income_created' | 'income_updated' | 'income_deleted'
   | 'budget_set' | 'budget_exceeded' | 'recurring_generated' | 'login';
 
 export interface Activity {
   _id: string;
   action: ActivityAction;
-  entityType: 'expense' | 'budget' | 'recurring' | 'auth';
+  entityType: 'expense' | 'income' | 'budget' | 'recurring' | 'auth';
   entityId?: string;
   metadata?: Record<string, unknown>;
   createdAt: string;

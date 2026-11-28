@@ -131,7 +131,7 @@ router.get('/export/pdf', async (req, res) => {
     doc.fontSize(12).font('Helvetica-Bold').fillColor('#111827').text('Summary');
     doc.moveDown(0.4);
     const summaryItems = [
-      ['Total Spent', `£${total.toFixed(2)}`],
+      ['Total Spent', `INR ${total.toFixed(2)}`],
       ['Transactions', String(expenses.length)],
       ['Top Category', topCat.charAt(0).toUpperCase() + topCat.slice(1)]
     ];
@@ -162,11 +162,11 @@ router.get('/export/pdf', async (req, res) => {
       const bg = i % 2 === 0 ? '#f9fafb' : '#ffffff';
       doc.rect(48, rowY - 2, 499, 16).fill(bg);
 
-      const dateStr = new Date(e.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' });
+      const dateStr = new Date(e.date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' });
       const desc = (e.description || '').substring(0, 28);
       const cat = (e.category || '').replace(/^\w/, c => c.toUpperCase());
       const pm = (e.paymentMethod || '').replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase());
-      const amt = `£${e.amount.toFixed(2)}`;
+      const amt = `INR ${e.amount.toFixed(2)}`;
 
       doc.fontSize(9).font('Helvetica').fillColor('#374151');
       doc.text(dateStr, cols.date, rowY, { width: 70 });
@@ -215,13 +215,15 @@ router.post('/', [
     const errors = validationResult(req);
     if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
 
-    const baseCurrency = req.user.currency || 'GBP';
+    const baseCurrency = req.user.currency || 'INR';
     const reqCurrency = (req.body.currency || baseCurrency).toUpperCase();
     let amount = parseFloat(req.body.amount);
     let originalAmount = amount;
     let exchangeRate = 1;
 
-    if (reqCurrency !== baseCurrency) {
+    // Skip conversion when the entered currency is INR (the app's primary currency)
+    // or when the entered currency already matches the user's base currency.
+    if (reqCurrency !== 'INR' && reqCurrency !== baseCurrency) {
       try {
         const result = await convert(amount, reqCurrency, baseCurrency);
         originalAmount = amount;
@@ -263,7 +265,7 @@ router.post('/', [
 // PUT /api/expenses/:id
 router.put('/:id', async (req, res) => {
   try {
-    const baseCurrency = req.user.currency || 'GBP';
+    const baseCurrency = req.user.currency || 'INR';
     const reqCurrency = req.body.currency ? req.body.currency.toUpperCase() : baseCurrency;
     let updateData = { ...req.body };
 
@@ -272,7 +274,8 @@ router.put('/:id', async (req, res) => {
       let originalAmount = amount;
       let exchangeRate = 1;
 
-      if (reqCurrency !== baseCurrency) {
+      // Skip conversion when entered currency is INR or matches user's base currency
+      if (reqCurrency !== 'INR' && reqCurrency !== baseCurrency) {
         try {
           const result = await convert(amount, reqCurrency, baseCurrency);
           originalAmount = amount;

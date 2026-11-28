@@ -83,7 +83,7 @@ async function seed() {
       name: 'Anuhya',
       email: 'demo@expense.app',
       password: 'demo123',
-      currency: 'GBP',
+      currency: 'INR',
       monthlyBudget: 2500
     });
     console.log('✅ Demo user created (demo@expense.app / demo123)');
@@ -94,7 +94,7 @@ async function seed() {
       email: 'admin@expense.app',
       password: 'admin123',
       role: 'admin',
-      currency: 'GBP',
+      currency: 'INR',
       monthlyBudget: 3000
     });
     console.log('✅ Admin user created (admin@expense.app / admin123)');
@@ -128,7 +128,7 @@ async function seed() {
         isRecurring: Math.random() > 0.85,
         tags,
         splits,
-        currency: 'GBP',
+        currency: 'INR',
         originalAmount: amount,
         exchangeRate: 1
       });
@@ -472,7 +472,7 @@ async function seed() {
       name: 'Flat Share',
       description: 'Shared expenses for the flat',
       owner: user._id,
-      currency: 'GBP',
+      currency: 'INR',
       members: [
         { user: user._id, role: 'owner', status: 'active', joinedAt: daysAgo(60) },
         { user: adminUser._id, role: 'member', status: 'active', joinedAt: daysAgo(58) }
@@ -502,7 +502,7 @@ async function seed() {
         group: flatShareGroup._id,
         paidBy,
         amount: exp.amount,
-        currency: 'GBP',
+        currency: 'INR',
         description: exp.description,
         category: exp.category,
         date: daysAgo(exp.daysBack),
@@ -524,7 +524,7 @@ async function seed() {
         paidBy: adminUser._id,
         paidTo: user._id,
         amount: 50.00,
-        currency: 'GBP',
+        currency: 'INR',
         note: 'Bank transfer',
         createdAt: daysAgo(14)
       },
@@ -533,7 +533,7 @@ async function seed() {
         paidBy: user._id,
         paidTo: adminUser._id,
         amount: 35.20,
-        currency: 'GBP',
+        currency: 'INR',
         note: 'Cash',
         createdAt: daysAgo(7)
       }

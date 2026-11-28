@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
-import { useSummary, useCategoryBreakdown, useTrends, useBudgetStatus } from '../hooks/useData';
+import { useSummary, useCategoryBreakdown, useTrends, useBudgetStatus, useIncomeSummary } from '../hooks/useData';
 import { formatCurrency, getCategoryInfo } from '../utils/format';
-import { DollarSign, Receipt, Target, ArrowUpRight, ArrowDownRight, RotateCcw } from 'lucide-react';
+import { DollarSign, Receipt, Target, ArrowUpRight, ArrowDownRight, RotateCcw, Wallet, PiggyBank, TrendingUp } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell
@@ -30,6 +30,7 @@ export default function Dashboard() {
   const { data: categoryData } = useCategoryBreakdown(1);
   const { data: trendsData } = useTrends(30);
   const { data: budgetData } = useBudgetStatus();
+  const { data: incomeSummary } = useIncomeSummary();
 
   const [widgets, setWidgets] = useState<WidgetDef[]>(loadLayout);
   const [dragging, setDragging] = useState<string | null>(null);
@@ -74,16 +75,53 @@ export default function Dashboard() {
   const isOverBudget = s.currentMonth.budgetUsed > 100;
   const momChange = s.monthOverMonthChange;
 
+  // Income & balance calculations
+  const monthlyIncome = incomeSummary?.currentMonth?.total || 0;
+  const monthlyExpense = s.currentMonth.total;
+  const remainingBalance = monthlyIncome - monthlyExpense;
+  const monthlySavings = monthlyIncome > 0 ? remainingBalance : 0;
+  const savingsRate = monthlyIncome > 0 ? +((monthlySavings / monthlyIncome) * 100).toFixed(1) : 0;
+
   const widgetContent: Record<string, React.ReactNode> = {
     summary: (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <SummaryCard
-          label="This Month"
-          value={formatCurrency(s.currentMonth.total)}
+          label="Monthly Income"
+          value={formatCurrency(monthlyIncome)}
+          sub={`${incomeSummary?.currentMonth?.count || 0} sources`}
+          icon={<Wallet className="w-4 h-4" />}
+          accent="bg-green-50 text-green-600 dark:bg-green-900/30 dark:text-green-400"
+        />
+        <SummaryCard
+          label="Monthly Expenses"
+          value={formatCurrency(monthlyExpense)}
           sub={`${s.currentMonth.count} transactions`}
           icon={<DollarSign className="w-4 h-4" />}
           accent="bg-gray-900 text-white dark:bg-white dark:text-gray-900"
         />
+        <SummaryCard
+          label="Balance"
+          value={formatCurrency(Math.abs(remainingBalance))}
+          sub={remainingBalance >= 0 ? 'Surplus this month' : 'Deficit this month'}
+          icon={<TrendingUp className="w-4 h-4" />}
+          accent={remainingBalance >= 0
+            ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
+            : 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400'}
+        />
+        <SummaryCard
+          label="Monthly Savings"
+          value={monthlyIncome > 0 ? `${savingsRate}%` : '—'}
+          sub={monthlyIncome > 0 ? formatCurrency(monthlySavings) + ' saved' : 'Add income to track'}
+          icon={<PiggyBank className="w-4 h-4" />}
+          accent={savingsRate > 0
+            ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400'
+            : 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400'}
+        />
+      </div>
+    ),
+
+    'summary-extra': (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <SummaryCard
           label="Month-over-Month"
           value={`${momChange > 0 ? '+' : ''}${momChange}%`}
@@ -104,6 +142,13 @@ export default function Dashboard() {
           sub={`${s.today.count} transactions`}
           icon={<Receipt className="w-4 h-4" />}
           accent="bg-gray-50 text-gray-600 dark:bg-gray-700 dark:text-gray-300"
+        />
+        <SummaryCard
+          label="Avg / Transaction"
+          value={formatCurrency(s.currentMonth.avgPerTransaction)}
+          sub="This month"
+          icon={<DollarSign className="w-4 h-4" />}
+          accent="bg-purple-50 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400"
         />
       </div>
     ),
@@ -129,7 +174,7 @@ export default function Dashboard() {
                 axisLine={false} tickLine={false}
               />
               <YAxis
-                tickFormatter={(v) => `£${v}`}
+                tickFormatter={(v) => `₹${v}`}
                 tick={{ fontSize: 11, fill: '#9ca3af' }}
                 axisLine={false} tickLine={false} width={50}
               />

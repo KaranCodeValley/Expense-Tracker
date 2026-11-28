@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LayoutDashboard, Receipt, BarChart3, LogOut, TrendingDown, Menu, X, Repeat, Upload, Users } from 'lucide-react';
+import { LayoutDashboard, Receipt, BarChart3, LogOut, TrendingDown, Menu, X, Repeat, Upload, Users, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 import AIBadge from './AIBadge';
@@ -8,6 +8,7 @@ import AIBadge from './AIBadge';
 const NAV = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/expenses', icon: Receipt, label: 'Expenses' },
+  { to: '/income', icon: Wallet, label: 'Income' },
   { to: '/analytics', icon: BarChart3, label: 'Analytics' },
   { to: '/recurring', icon: Repeat, label: 'Recurring' },
   { to: '/import', icon: Upload, label: 'Bulk Import' },

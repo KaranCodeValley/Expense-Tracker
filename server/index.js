@@ -25,6 +25,7 @@ const activityRoutes = require('./routes/activity');
 const aiRoutes = require('./routes/ai');
 const groupRoutes = require('./routes/groups');
 const currencyRoutes = require('./routes/currencies');
+const incomeRoutes = require('./routes/income');
 
 const app = express();
 
@@ -118,6 +119,7 @@ app.use('/api/activity', activityRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/groups', groupRoutes);
 app.use('/api/currencies', currencyRoutes);
+app.use('/api/income', incomeRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => {

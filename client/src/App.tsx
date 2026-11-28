@@ -11,6 +11,7 @@ import RecurringPage from './pages/RecurringPage';
 import BulkImportPage from './pages/BulkImportPage';
 import GroupsPage from './pages/GroupsPage';
 import GroupDetailPage from './pages/GroupDetailPage';
+import IncomePage from './pages/IncomePage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -35,6 +36,7 @@ function AppRoutes() {
       <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route index element={<Dashboard />} />
         <Route path="expenses" element={<ExpensesPage />} />
+        <Route path="income" element={<IncomePage />} />
         <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="recurring" element={<RecurringPage />} />
         <Route path="import" element={<BulkImportPage />} />

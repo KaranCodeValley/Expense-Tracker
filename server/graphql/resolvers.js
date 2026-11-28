@@ -56,7 +56,7 @@ function mapExpense(doc) {
     paymentMethod: doc.paymentMethod || 'debit_card',
     isRecurring: doc.isRecurring || false,
     tags: doc.tags || [],
-    currency: doc.currency || 'GBP',
+    currency: doc.currency || 'INR',
     originalAmount: doc.originalAmount || null,
     exchangeRate: doc.exchangeRate || null,
     userId: doc.user.toString(),
@@ -255,14 +255,15 @@ const resolvers = {
     // ── createExpense ────────────────────────────────────────────────────────
     async createExpense(_, { input }, context) {
       requireAuth(context);
-      const baseCurrency = context.user.currency || 'GBP';
+      const baseCurrency = context.user.currency || 'INR';
       const currency = (input.currency || baseCurrency).toUpperCase();
 
       let amount = input.amount;
       let originalAmount = amount;
       let exchangeRate = 1;
 
-      if (currency !== baseCurrency) {
+      // Skip conversion when entered currency is INR or matches user's base currency
+      if (currency !== 'INR' && currency !== baseCurrency) {
         try {
           const result = await convert(amount, currency, baseCurrency);
           amount = result.convertedAmount;
@@ -300,14 +301,15 @@ const resolvers = {
         });
       }
 
-      const baseCurrency = context.user.currency || 'GBP';
+      const baseCurrency = context.user.currency || 'INR';
       const currency = (input.currency || existing.currency || baseCurrency).toUpperCase();
 
       let amount = input.amount ?? existing.amount;
       let originalAmount = amount;
       let exchangeRate = 1;
 
-      if (currency !== baseCurrency) {
+      // Skip conversion when entered currency is INR or matches user's base currency
+      if (currency !== 'INR' && currency !== baseCurrency) {
         try {
           const result = await convert(amount, currency, baseCurrency);
           amount = result.convertedAmount;
