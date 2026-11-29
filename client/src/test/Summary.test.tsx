@@ -22,6 +22,16 @@ vi.mock('../hooks/useData', () => ({
   useCategoryBreakdown: () => ({ data: { breakdown: [], total: 0 }, loading: false }),
   useTrends: () => ({ data: { trends: [], days: 30 }, loading: false }),
   useBudgetStatus: () => ({ data: { budgetStatus: [] }, loading: false }),
+  useIncomeSummary: () => ({
+    data: {
+      currentMonth: { total: 100000, count: 2 },
+      lastMonth: { total: 90000, count: 2 },
+      monthOverMonthChange: 11.1,
+    },
+    loading: false,
+    error: null,
+    refetch: vi.fn(),
+  }),
   useInsights: () => ({ data: { insights: [] }, loading: false }),
   useActivity: () => ({ data: { activities: [], pagination: {} }, loading: false }),
 }));

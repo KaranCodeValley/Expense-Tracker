@@ -3,7 +3,9 @@ import { useActivity } from '../hooks/useData';
 import { Activity } from '../types';
 import {
   Plus, Edit3, Trash2, Target, AlertTriangle, Repeat, LogIn,
-  ChevronDown, ChevronUp, Activity as ActivityIcon
+  ChevronDown, ChevronUp, Activity as ActivityIcon,
+  PlusCircle,
+  Edit2
 } from 'lucide-react';
 import { formatDistanceToNow, parseISO } from 'date-fns';
 
@@ -13,6 +15,21 @@ const ACTION_CONFIG: Record<Activity['action'], {
   expense_created: { icon: Plus, color: 'bg-green-100 text-green-600 dark:bg-green-900/40 dark:text-green-400', label: 'Added expense' },
   expense_updated: { icon: Edit3, color: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400', label: 'Updated expense' },
   expense_deleted: { icon: Trash2, color: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400', label: 'Deleted expense' },
+  income_created: {
+    icon: PlusCircle, // Use the same icon imported for expense_created
+    color: 'text-emerald-600 bg-emerald-50',
+    label: 'Added income',
+  },
+  income_updated: {
+    icon: Edit2, // Use the same icon imported for expense_updated
+    color: 'text-blue-600 bg-blue-50',
+    label: 'Updated income',
+  },
+  income_deleted: {
+    icon: Trash2, // Use the same icon imported for expense_deleted
+    color: 'text-red-600 bg-red-50',
+    label: 'Deleted income',
+  },
   budget_set: { icon: Target, color: 'bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400', label: 'Budget updated' },
   budget_exceeded: { icon: AlertTriangle, color: 'bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400', label: 'Budget exceeded' },
   recurring_generated: { icon: Repeat, color: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400', label: 'Recurring generated' },
