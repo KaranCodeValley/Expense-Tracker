@@ -7,6 +7,7 @@ export interface WidgetDef {
 
 export const DEFAULT_WIDGET_ORDER: WidgetDef[] = [
   { id: 'summary', label: 'Summary' },
+  { id: 'summary-extra', label: 'Spending Details' },
   { id: 'insights', label: 'Insights' },
   { id: 'trend', label: 'Spending Trend' },
   { id: 'category', label: 'By Category' },
