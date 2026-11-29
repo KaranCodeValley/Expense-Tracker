@@ -330,3 +330,14 @@ Password: demo123
 ## License
 
 MIT
+
+## Project Refactoring & Enhancements
+
+* **Forked Repository:** [https://github.com/KaranCodeValley/Expense-Tracker](https://github.com/KaranCodeValley/Expense-Tracker)
+* **Upstream Baseline:** [https://github.com/Anuhya3/expense-tracker](https://github.com/Anuhya3/expense-tracker)
+
+### Key Features Added
+
+**Default Currency (`INR` / `₹`):** Updated client and server currency defaults from GBP (`£`) to Indian Rupees (`₹`) with Indian numbering (`en-IN`), plus `server/utils/migrateCurrency.js` for legacy records.
+
+* **Income Tracker (`/api/income`):** Added full-stack income management (`client/src/pages/IncomePage.tsx`, `server/models/Income.js`, `server/routes/income.js`) with CRUD operations, category filtering, and Dashboard balance/savings integration.
